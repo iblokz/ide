@@ -1,6 +1,6 @@
 {
   "name": "iblokz-ide",
-  "version": "1.35.1",
+  "version": "1.36.0",
   "description": "in browser / Electron / Capacitor code editor (web, Linux AppImage, macOS, Android, iOS)",
   "source": "src/index.pug",
   "main": "electron/main.js",
@@ -20,7 +20,7 @@
     "prestart": "pnpm run assets",
     "prebuild": "pnpm run assets",
     "start": "./bin/start.sh",
-    "start:https": "parcel serve --https --host 0.0.0.0 --port 1234",
+    "start:https": "parcel serve --https --host 0.0.0.0 --port 4135",
     "start:electron": "./bin/start.sh --electron",
     "start:macos": "./bin/start.sh --macos",
     "start:android": "./bin/start.sh --android",

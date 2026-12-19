@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### (none)
 
+## [1.36.0] - 2026-12-19
+
+### Added
+
+- Tabs and stack panes: muted relative parent path next to the filename (last two folders)
+
+### Changed
+
+- Parcel / HMR default port **4135** (was Parcel’s 1234); override with `--port` / `PARCEL_PORT` / `IDE_HMR_PORT`
+- Header HMR detection: any loopback Parcel origin counts as HMR (port may be non-default)
+
+### Fixed
+
+- Hotkeys: match physical letter keys (`KeyE`, …) so **Mod+Shift+E** and similar work on non-Latin layouts
+- Go to File: dropdown root is a `div` so the search field stays focusable; Electron no-drag on the query/clear controls
+
 ## [1.35.1] - 2026-11-22
 
 ### Fixed
@@ -690,7 +706,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/iblokz/ide/compare/v1.35.1...HEAD
+[Unreleased]: https://github.com/iblokz/ide/compare/v1.36.0...HEAD
+[1.36.0]: https://github.com/iblokz/ide/compare/v1.35.1...v1.36.0
 [1.35.1]: https://github.com/iblokz/ide/compare/v1.35.0...v1.35.1
 [1.35.0]: https://github.com/iblokz/ide/compare/v1.34.0...v1.35.0
 [1.34.0]: https://github.com/iblokz/ide/compare/v1.33.0...v1.34.0

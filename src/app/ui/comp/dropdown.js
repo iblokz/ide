@@ -1,9 +1,11 @@
-import { a, span, ul, li, i } from 'iblokz-snabbdom-helpers';
+import { div, span, ul, li, i } from 'iblokz-snabbdom-helpers';
 
 /**
  * Hover dropdown (optional forced open via `open`)
  * Keep the sel string stable — dynamic mods go on `class` so CSS
  * transitions (e.g. file-search width) are not killed by remounts.
+ * Root is a `div` (not `a`) so nested inputs (Go to File) stay focusable —
+ * interactive content inside `<a>` is invalid HTML and Electron often drops the caret.
  */
 export default (className, {
   handle,
@@ -37,7 +39,7 @@ export default (className, {
       } : {},
     }, handle);
 
-  return a(sel, data, [
+  return div(sel, data, [
     handleNode,
     items.length ? ul(items.map(item => li({
       class: {

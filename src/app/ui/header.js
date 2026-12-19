@@ -47,7 +47,8 @@ const resolveLoadMode = () => {
 	}
 	try {
 		const u = new URL(window.location.href);
-		if ((u.hostname === '127.0.0.1' || u.hostname === 'localhost') && u.port === '1234') {
+		// Any loopback Parcel origin counts as HMR (port may be non-default).
+		if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') {
 			return 'dev';
 		}
 	} catch (err) { /* ignore */ }

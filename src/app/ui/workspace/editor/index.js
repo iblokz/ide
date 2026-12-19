@@ -9,6 +9,7 @@ import imageViewer from '../../image-viewer.js';
 import findBar from '../../comp/find-bar.js';
 import {canSave, saveHint} from '../../../util/save.js';
 import {triggerSave} from '../../../util/trigger-save.js';
+import {tabLabelChildren} from '../../comp/tabs.js';
 
 const gutter = splitGutter.default ?? splitGutter;
 
@@ -135,14 +136,10 @@ const surface = ({state, actions}) => {
 	return surfaceForTab({tab, state, actions});
 };
 
-const paneLabel = tab => {
-	const name = (tab.file && tab.file.name) || 'untitled';
-	return tab.dirty ? `${name} •` : name;
-};
-
 const stackPane = ({tab, state, actions, collapsed, weight}) => {
 	const active = tab.id === state.activeTabId;
 	const title = (tab.file && (tab.file.path || tab.file.name)) || tab.id;
+	const rootPath = state.project && state.project.path;
 	return section(`.editor-pane${active ? '.is-active' : ''}${collapsed ? '.is-collapsed' : ''}`, {
 		attrs: {'data-tab-id': tab.id},
 		style: collapsed
@@ -183,7 +180,7 @@ const stackPane = ({tab, state, actions, collapsed, weight}) => {
 					}
 				}
 			}, [i(`.fa.${collapsed ? 'fa-caret-right' : 'fa-caret-down'}`)]),
-			span('.editor-pane-label', [paneLabel(tab)]),
+			span('.editor-pane-label.tab-label', tabLabelChildren(tab, rootPath)),
 			button('.editor-pane-close', {
 				attrs: {
 					type: 'button',

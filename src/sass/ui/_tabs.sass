@@ -36,18 +36,43 @@
 			border-color: color-mix(in srgb, var(--app-accent) 40%, transparent)
 			color: var(--app-text-strong)
 
-		&.is-audition .tab-label
+		&.is-audition .tab-name
 			font-style: italic
 			opacity: 0.9
 
 		.tab-label
 			flex: 1 1 auto
 			min-width: 0
+			display: inline-flex
+			align-items: baseline
+			gap: 0.35em
 			overflow: hidden
-			text-overflow: ellipsis
 			white-space: nowrap
 			font-size: 0.8rem
 			line-height: 1.2
+
+		.tab-name
+			flex: 0 0 auto
+			max-width: 70%
+			overflow: hidden
+			text-overflow: ellipsis
+
+		.tab-path
+			flex: 1 1 0
+			min-width: 0
+			overflow: hidden
+			text-overflow: ellipsis
+			white-space: nowrap
+			direction: rtl
+			text-align: left
+			font-size: 0.72em
+			color: var(--app-text-muted)
+			opacity: 0.85
+
+			.tab-path-text
+				direction: ltr
+				unicode-bidi: embed
+
 
 		.tab-close
 			flex: 0 0 auto

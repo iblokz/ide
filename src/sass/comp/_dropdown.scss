@@ -294,6 +294,13 @@ $dropdown-item-height: 28px;
       }
     }
 
+    > .handle,
+    .file-search-query,
+    .file-search-clear {
+      // Electron: no-drag must be on the control itself; parent alone is flaky.
+      -webkit-app-region: no-drag;
+    }
+
     .file-search-query {
       flex: 1 1 auto;
       min-width: 0;
@@ -305,6 +312,7 @@ $dropdown-item-height: 28px;
       font: inherit;
       font-size: 0.8rem;
       padding: 0;
+      cursor: text;
 
       &::-webkit-search-cancel-button {
         -webkit-appearance: none;

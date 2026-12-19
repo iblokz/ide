@@ -76,7 +76,7 @@ On project open (`openFolder` / `openRecent`), layout + preview apply immediatel
 
 | Platform | Storage location |
 |----------|------------------|
-| **Web** | Browser profile for that origin (e.g. `http://127.0.0.1:1234`, or the GitHub Pages host for `/ide/`). Inspect via DevTools → Application → Local Storage. |
+| **Web** | Browser profile for that origin (e.g. `http://127.0.0.1:4135`, or the GitHub Pages host for `/ide/`). Inspect via DevTools → Application → Local Storage. |
 | **Electron Linux (AppImage)** | `~/.config/iblokz-ide/Local Storage/` (Chromium LevelDB under Electron `userData`) |
 | **Electron macOS** | `~/Library/Application Support/iblokz-ide/Local Storage/` |
 | **Electron Windows** (if packaged) | `%APPDATA%\iblokz-ide\Local Storage\` |
@@ -93,8 +93,8 @@ Preferences in `localStorage` **do not** sync across different origins:
 
 | Situation | Effect |
 |-----------|--------|
-| Electron **static** load (`file://` / packaged `dist`) vs **HMR** (`http://127.0.0.1:1234`, e.g. Cmd/Ctrl+Shift+H) | Separate `localStorage` partitions — theme / recents won’t match |
-| Web **localhost:1234** vs deployed **Pages** host | Separate |
+| Electron **static** load (`file://` / packaged `dist`) vs **HMR** (`http://127.0.0.1:4135`, e.g. Cmd/Ctrl+Shift+H) | Separate `localStorage` partitions — theme / recents won’t match |
+| Web **localhost:4135** vs deployed **Pages** host | Separate |
 | Capacitor **live-reload** (LAN Parcel URL) vs **bundled** WebView | May differ by load URL |
 
 Clearing site data / app data clears theme, recent roots, and project sessions for that origin only. Deleting `settings.yml` restores bundled Electron defaults on next launch.

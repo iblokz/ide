@@ -1,13 +1,42 @@
 import {div, span, button, i} from 'iblokz-snabbdom-helpers';
 
-const tabLabel = tab => {
-	const name = (tab.file && tab.file.name) || 'untitled';
-	return tab.dirty ? `${name} •` : name;
+/**
+ * Short relative parent dirs for tab chrome (last `maxSegs` segments).
+ * e.g. `/proj/src/app/ui/comp/tabs.js` + root `/proj` → `ui/comp`
+ */
+export const tabPathContext = (filePath, rootPath, maxSegs = 2) => {
+	if (!filePath || typeof filePath !== 'string') return '';
+	let rel = filePath.replace(/\\/g, '/');
+	const root = rootPath && String(rootPath).replace(/\\/g, '/');
+	if (root && (rel === root || rel.startsWith(root + '/'))) {
+		rel = rel.slice(root.length).replace(/^\//, '');
+	}
+	const parts = rel.split('/').filter(Boolean);
+	if (parts.length < 2) return '';
+	parts.pop();
+	const n = Math.max(1, maxSegs | 0);
+	return parts.slice(-n).join('/');
+};
+
+/** Label children: name[+dirty] then muted relative path. */
+export const tabLabelChildren = (tab, rootPath) => {
+	const name = (tab && tab.file && tab.file.name) || 'untitled';
+	const dirty = !!(tab && tab.dirty);
+	const dir = tabPathContext(tab && tab.file && tab.file.path, rootPath);
+	return [].concat(
+		span('.tab-name', [dirty ? `${name} •` : name]),
+		// Inner LTR span: outer `.tab-path` is rtl so ellipsis eats the *start*
+		// of the path and the trailing segments stay visible.
+		dir
+			? span('.tab-path', [span('.tab-path-text', [dir])])
+			: []
+	);
 };
 
 export default ({state, actions}) => {
 	const tabs = state.tabs || [];
 	if (!tabs.length) return null;
+	const rootPath = state.project && state.project.path;
 
 	return div('.tab-strip', {
 		attrs: {role: 'tablist', 'aria-label': 'Open files'}
@@ -43,7 +72,7 @@ export default ({state, actions}) => {
 				}
 			}
 		}, [
-			span('.tab-label', tabLabel(tab)),
+			span('.tab-label', tabLabelChildren(tab, rootPath)),
 			button('.tab-close', {
 				attrs: {
 					type: 'button',

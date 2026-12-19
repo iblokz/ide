@@ -885,8 +885,9 @@ install_electron_appimage() {
     echo "Warning: icon missing at $icon_src — desktop entry will use generic icon" >&2
   fi
 
-  # Launcher wrapper: auto-route to Parcel HMR when :1234 is listening (so `ide <dir>`
+  # Launcher wrapper: auto-route to Parcel HMR when it is listening (so `ide <dir>`
   # respects a running dev server without rebuilding). Survives rebuilds.
+  # Port: IDE_HMR_URL, else IDE_HMR_PORT / PARCEL_PORT (default 4135).
   # CRITICAL: rm before write — `>` follows an existing symlink and would overwrite
   # the AppImage (and any hardlinked artifact) with this script.
   for _launcher in "$bin_link" "$bin_home/ide"; do
@@ -894,14 +895,17 @@ install_electron_appimage() {
     printf '%s\n' '#!/usr/bin/env bash' \
       '# Auto-forward to Parcel HMR when it is listening; otherwise run the packaged build.' \
       '# Honors explicit ELECTRON_START_URL and IDE_HMR={0,off,false,no} to opt out.' \
+      '# Port: IDE_HMR_URL, or IDE_HMR_PORT / PARCEL_PORT (default 4135).' \
       'set -e' \
       "APPIMAGE=\"$installed\"" \
-      'HMR_URL="${IDE_HMR_URL:-http://127.0.0.1:1234}"' \
+      'HMR_PORT="${IDE_HMR_PORT:-${PARCEL_PORT:-4135}}"' \
+      'HMR_URL="${IDE_HMR_URL:-http://127.0.0.1:${HMR_PORT}}"' \
       'if [ -z "${ELECTRON_START_URL:-}" ] && [ "${IDE_HMR:-}" != "0" ] && [ "${IDE_HMR:-}" != "off" ] && [ "${IDE_HMR:-}" != "false" ] && [ "${IDE_HMR:-}" != "no" ]; then' \
       '  HMR_UP=""' \
-      '  if [ -f /proc/net/tcp ] && grep -qE "^[^:]+: [0-9A-Fa-f]+:04D2 " /proc/net/tcp 2>/dev/null; then HMR_UP=1' \
+      '  HMR_HEX=$(printf "%04X" "$HMR_PORT" 2>/dev/null || true)' \
+      '  if [ -n "$HMR_HEX" ] && [ -f /proc/net/tcp ] && grep -qE "^[^:]+: [0-9A-Fa-f]+:${HMR_HEX} " /proc/net/tcp 2>/dev/null; then HMR_UP=1' \
       '  elif command -v curl >/dev/null 2>&1; then if curl -sf --connect-timeout 0.4 -o /dev/null "$HMR_URL/" 2>/dev/null; then HMR_UP=1; fi' \
-      '  elif command -v nc >/dev/null 2>&1; then if nc -z -w1 127.0.0.1 1234 2>/dev/null; then HMR_UP=1; fi' \
+      '  elif command -v nc >/dev/null 2>&1; then if nc -z -w1 127.0.0.1 "$HMR_PORT" 2>/dev/null; then HMR_UP=1; fi' \
       '  fi' \
       '  if [ -n "$HMR_UP" ]; then export ELECTRON_START_URL="$HMR_URL"; fi' \
       'fi' \

@@ -31,6 +31,11 @@ const keyMatches = (ev, b) => {
 	// Ctrl+[ is ESC in terminals; Chromium may set key to Escape — use the physical key.
 	if (b.key === '[' && (ev.code === 'BracketLeft' || ev.keyCode === 219)) return true;
 	if (b.key === ']' && (ev.code === 'BracketRight' || ev.keyCode === 221)) return true;
+	// Letters: non-Latin layouts (and some Ctrl+Shift combos) set `key` to a
+	// locale glyph — match the physical Key* code (e.g. Mod+Shift+E → KeyE).
+	if (b.key.length === 1 && b.key >= 'a' && b.key <= 'z') {
+		if (ev.code === `Key${b.key.toUpperCase()}`) return true;
+	}
 	return false;
 };
 

@@ -29,7 +29,8 @@ Successor to earlier CodeMirror / PHP experiments, expanded from a slide-framewo
 
 ```bash
 pnpm install
-pnpm start                              # Parcel on 0.0.0.0:1234 (web + LAN)
+pnpm start                              # Parcel on 0.0.0.0:4135 (web + LAN)
+./bin/start.sh --port 5173              # override port (or PARCEL_PORT=…)
 pnpm start:electron                     # same Parcel + Electron
 ./bin/start.sh --electron --android     # one Parcel; Electron + Cap Android
 ./bin/start.sh --ios                    # same Parcel + Cap iOS

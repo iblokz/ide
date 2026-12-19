@@ -3,11 +3,16 @@
 #
 # Usage:
 #   ./bin/start.sh                         # Parcel on 0.0.0.0 (web / LAN)
+#   ./bin/start.sh --port 5173             # custom Parcel / HMR port
 #   ./bin/start.sh --electron              # + Electron shell
 #   ./bin/start.sh --macos                 # same as --electron
 #   ./bin/start.sh --android               # + Cap Android live-reload
 #   ./bin/start.sh --ios                   # + Cap iOS live-reload
 #   ./bin/start.sh --electron --android    # Parcel once; both clients
+#
+# Env:
+#   PARCEL_PORT     default port (overridden by --port)
+#   CAP_DEV_HOST    LAN IP for mobile live-reload
 #
 set -euo pipefail
 
@@ -20,35 +25,63 @@ source "$SCRIPT_DIR/inc/common.sh"
 DO_ELECTRON=0
 DO_ANDROID=0
 DO_IOS=0
-PARCEL_PORT=1234
+# Project default (not Parcel's 1234) so other Parcel apps can keep theirs.
+PARCEL_PORT="${PARCEL_PORT:-4135}"
 PARCEL_PID=
 CHILD_PIDS=()
 
 usage() {
-  echo "Usage: $0 [--electron|--macos] [--android] [--ios] [--help]"
+  echo "Usage: $0 [--port N] [--electron|--macos] [--android] [--ios] [--help]"
   echo ""
   echo "  Always starts one Parcel server on 0.0.0.0:${PARCEL_PORT} (web + LAN clients)."
   echo "  Platform flags add shells that load that same host (combinable)."
   echo ""
   echo "  (no flags)   Parcel only — open http://127.0.0.1:${PARCEL_PORT} or http://<lan-ip>:${PARCEL_PORT}"
+  echo "  --port N     Parcel / HMR port (default: ${PARCEL_PORT}; or PARCEL_PORT env)"
   echo "  --electron   Launch Electron → http://127.0.0.1:${PARCEL_PORT}"
   echo "  --macos      Same as --electron"
   echo "  --android    Cap sync + run (live-reload → http://<lan-ip>:${PARCEL_PORT})"
   echo "  --ios        Cap sync + run iOS live-reload"
   echo ""
   echo "  Mobile: CAP_DEV_HOST=<ip>  override auto-detected machine LAN IP"
+  echo "  Launcher: IDE_HMR_PORT / IDE_HMR_URL  for packaged ide → HMR auto-attach"
 }
 
-for arg in "$@"; do
-  case "$arg" in
-    --electron) DO_ELECTRON=1 ;;
-    --macos)    DO_ELECTRON=1 ;;
-    --android)  DO_ANDROID=1 ;;
-    --ios)      DO_IOS=1 ;;
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --electron) DO_ELECTRON=1; shift ;;
+    --macos)    DO_ELECTRON=1; shift ;;
+    --android)  DO_ANDROID=1; shift ;;
+    --ios)      DO_IOS=1; shift ;;
+    --port)
+      if [ -z "${2:-}" ] || ! [[ "${2}" =~ ^[0-9]+$ ]]; then
+        echo "--port requires a numeric port" >&2
+        exit 1
+      fi
+      PARCEL_PORT="$2"
+      shift 2
+      ;;
+    --port=*)
+      PARCEL_PORT="${1#*=}"
+      if ! [[ "$PARCEL_PORT" =~ ^[0-9]+$ ]]; then
+        echo "--port requires a numeric port" >&2
+        exit 1
+      fi
+      shift
+      ;;
     -h|--help) usage; exit 0 ;;
-    *) echo "Unknown option: $arg" >&2; usage >&2; exit 1 ;;
+    *) echo "Unknown option: $1" >&2; usage >&2; exit 1 ;;
   esac
 done
+
+if [ "$PARCEL_PORT" -lt 1 ] || [ "$PARCEL_PORT" -gt 65535 ]; then
+  echo "Invalid PARCEL_PORT: ${PARCEL_PORT}" >&2
+  exit 1
+fi
+# So packaged `ide` / Electron toggle attach to the same server.
+export PARCEL_PORT
+export IDE_HMR_PORT="$PARCEL_PORT"
+export IDE_HMR_URL="http://127.0.0.1:${PARCEL_PORT}"
 
 require_pnpm
 
@@ -194,7 +227,10 @@ launch_electron() {
     exit 1
   fi
   echo "Starting Electron → http://127.0.0.1:${PARCEL_PORT}"
-  pnpm exec electron . &
+  ELECTRON_START_URL="http://127.0.0.1:${PARCEL_PORT}" \
+    IDE_HMR_PORT="$PARCEL_PORT" \
+    IDE_HMR_URL="http://127.0.0.1:${PARCEL_PORT}" \
+    pnpm exec electron . &
   CHILD_PIDS+=("$!")
 }
 

@@ -49,7 +49,7 @@ export const fetchGitBaseline = async (projectPath, filePath) => {
 			warnedNoGitShow = true;
 			console.warn(
 				'[git gutter] window.app.gitShow missing — restart Electron from this repo '
-				+ '(e.g. ELECTRON_START_URL=http://127.0.0.1:1234 pnpm exec electron .) '
+				+ '(e.g. ELECTRON_START_URL=http://127.0.0.1:4135 pnpm exec electron .) '
 				+ 'so preload picks up the bridge'
 			);
 		}

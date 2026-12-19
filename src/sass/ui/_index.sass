@@ -175,9 +175,33 @@
 					.editor-pane-label
 						flex: 1 1 auto
 						min-width: 0
+						display: inline-flex
+						align-items: baseline
+						gap: 0.35em
 						overflow: hidden
-						text-overflow: ellipsis
 						white-space: nowrap
+
+						.tab-name
+							flex: 0 0 auto
+							max-width: 70%
+							overflow: hidden
+							text-overflow: ellipsis
+
+						.tab-path
+							flex: 1 1 0
+							min-width: 0
+							overflow: hidden
+							text-overflow: ellipsis
+							white-space: nowrap
+							direction: rtl
+							text-align: left
+							font-size: 0.72em
+							opacity: 0.85
+
+							.tab-path-text
+								direction: ltr
+								unicode-bidi: embed
+
 
 					.editor-pane-toggle,
 					.editor-pane-close
