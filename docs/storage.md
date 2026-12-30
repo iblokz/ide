@@ -44,7 +44,7 @@ Implementation: [`electron/util/settings.js`](../electron/util/settings.js), wir
 | Key | Module | Contents |
 |-----|--------|----------|
 | `iblokz-ide-theme` | [`src/app/util/theme.js`](../src/app/util/theme.js) | Light / dark mode (`light` \| `dark`) |
-| `iblokz-ide-recent-roots` | [`src/app/util/recent.js`](../src/app/util/recent.js) | Up to 8 recent project folders (`[{ id, name, path }, …]`) |
+| `iblokz-ide-recent-roots` | [`src/app/util/recent.js`](../src/app/util/recent.js) | Up to 24 recent project folders (`[{ id, name, path }, …]`) |
 | `iblokz-ide-project-sessions` | [`src/app/util/session.js`](../src/app/util/session.js) | Per-project workspace session (see below) |
 
 ### Per-project sessions

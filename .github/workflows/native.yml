@@ -119,7 +119,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install ImageMagick
-        run: brew install imagemagick
+        run: ./bin/ci-install-imagemagick.sh
 
       - name: Build macOS DMG (universal)
         env:
@@ -155,7 +155,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install ImageMagick
-        run: brew install imagemagick
+        run: ./bin/ci-install-imagemagick.sh
 
       - name: Build macOS legacy DMG (x64, Electron pin)
         env:
@@ -189,7 +189,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Install ImageMagick
-        run: brew install imagemagick
+        run: ./bin/ci-install-imagemagick.sh
 
       - name: Install CocoaPods
         run: gem install cocoapods

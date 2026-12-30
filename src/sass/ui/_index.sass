@@ -180,12 +180,17 @@
 						gap: 0.35em
 						overflow: hidden
 						white-space: nowrap
+						direction: ltr
+						unicode-bidi: isolate
 
 						.tab-name
-							flex: 0 0 auto
-							max-width: 70%
+							flex: 0 1 auto
+							min-width: 0
+							max-width: 100%
 							overflow: hidden
 							text-overflow: ellipsis
+							direction: ltr
+							unicode-bidi: isolate
 
 						.tab-path
 							flex: 1 1 0

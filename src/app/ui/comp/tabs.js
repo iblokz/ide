@@ -24,7 +24,10 @@ export const tabLabelChildren = (tab, rootPath) => {
 	const dirty = !!(tab && tab.dirty);
 	const dir = tabPathContext(tab && tab.file && tab.file.path, rootPath);
 	return [].concat(
-		span('.tab-name', [dirty ? `${name} •` : name]),
+		// Isolate LTR so leading-dot names (`.env`) keep the dot in front.
+		span('.tab-name', {
+			attrs: {dir: 'ltr'}
+		}, [dirty ? `${name} •` : name]),
 		// Inner LTR span: outer `.tab-path` is rtl so ellipsis eats the *start*
 		// of the path and the trailing segments stay visible.
 		dir

@@ -4,6 +4,7 @@
 import {div, a, span, ul, li, button, i} from 'iblokz-snabbdom-helpers';
 import {obj} from 'iblokz-data';
 import {buildGitChangeIndex} from '../../../util/git-status.js';
+import {RECENT_PAGE} from '../../../util/recent.js';
 import sideBarPanel from '../panel.js';
 import {fileLeafNode} from './node.js';
 import {sortedWithIndex} from './sort.js';
@@ -75,6 +76,11 @@ export default ({state, actions}) => {
 	const fileTree = [].concat(...sortedWithIndex(tree.nodes || [])
 		.map(({item, index}) => fileLeafNode(item, [index], 0, treeOpts)));
 	const recent = (state.recentRoots || []).filter(root => root && root.name);
+	const recentVisible = typeof state.recentVisible === 'number'
+		? state.recentVisible
+		: RECENT_PAGE;
+	const shownRecent = recent.slice(0, recentVisible);
+	const hasMoreRecent = recent.length > shownRecent.length;
 	const recentOpen = obj.sub(state, ['layout', 'toggles', 'recentRoots']) !== false;
 	const recentHeight = obj.sub(state, ['layout', 'dim', 'recentRoots']) || 120;
 
@@ -87,8 +93,8 @@ export default ({state, actions}) => {
 				height: recentHeight,
 				onToggle: () => actions.layout.toggle('recentRoots'),
 				onResize: h => actions.layout.set({recentRoots: h}),
-				children: [
-					ul('.recent-roots-list', recent.map(root =>
+				children: [].concat(
+					ul('.recent-roots-list', shownRecent.map(root =>
 						li('.recent-root-item', [
 							a({
 								attrs: {title: root.path || root.name, href: '#'},
@@ -114,8 +120,23 @@ export default ({state, actions}) => {
 								}
 							}, [i('.fa.fa-times')])
 						])
-					))
-				]
+					)),
+					hasMoreRecent
+						? button('.recent-roots-more', {
+							attrs: {
+								type: 'button',
+								title: 'Load more recent projects',
+								'aria-label': 'Load more recent projects'
+							},
+							on: {
+								click: ev => {
+									ev.preventDefault();
+									actions.project.loadMoreRecent();
+								}
+							}
+						}, ['...'])
+						: []
+				)
 			})
 			: []
 	);

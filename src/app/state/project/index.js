@@ -10,7 +10,7 @@ import {
 	looksBinary,
 	BINARY_SAMPLE_BYTES
 } from '../../util/file-tree';
-import {pushRecent, removeRecent as dropRecent, pickNextRecent} from '../../util/recent';
+import {pushRecent, removeRecent as dropRecent, pickNextRecent, RECENT_PAGE} from '../../util/recent';
 import {
 	sessionKey,
 	loadSession,
@@ -412,6 +412,7 @@ const applyProjectResult = (fs, result) => {
 			nodes: result.filesTree || []
 		}),
 		recentRoots,
+		recentVisible: RECENT_PAGE,
 		layout: layoutFromSession(state, session),
 		preview: previewFromSession(session)
 	});
@@ -501,9 +502,23 @@ export const nextRecent = () => cycleRecent(1);
 export const prevRecent = () => cycleRecent(-1);
 
 /** Drop a project from the MRU recent-roots list (localStorage). */
-export const removeRecent = root => state => Object.assign({}, state, {
-	recentRoots: dropRecent(root, state.recentRoots || [])
-});
+export const removeRecent = root => state => {
+	const recentRoots = dropRecent(root, state.recentRoots || []);
+	const visible = typeof state.recentVisible === 'number' ? state.recentVisible : RECENT_PAGE;
+	return Object.assign({}, state, {
+		recentRoots,
+		recentVisible: Math.max(RECENT_PAGE, Math.min(visible, recentRoots.length || RECENT_PAGE))
+	});
+};
+
+/** Reveal the next page of Explorer recent roots. */
+export const loadMoreRecent = () => state => {
+	const total = (state.recentRoots || []).length;
+	const visible = typeof state.recentVisible === 'number' ? state.recentVisible : RECENT_PAGE;
+	return Object.assign({}, state, {
+		recentVisible: Math.min(total, visible + RECENT_PAGE)
+	});
+};
 
 export const refreshFilesTree = (project, prevTree) => {
 	const fs = getFs();
@@ -916,6 +931,7 @@ export default {
 	nextRecent,
 	prevRecent,
 	removeRecent,
+	loadMoreRecent,
 	refreshFilesTree,
 	markExternalChange,
 	reloadFile,

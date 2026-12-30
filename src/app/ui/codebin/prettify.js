@@ -21,7 +21,9 @@ const PRETTIFY_LANG = {
 	scss: 'css',
 	less: 'css',
 	vue: 'html',
-	svelte: 'html'
+	svelte: 'html',
+	env: 'txt',
+	dotenv: 'txt'
 };
 
 export const unprettify = html => {

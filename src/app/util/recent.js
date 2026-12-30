@@ -1,7 +1,9 @@
 'use strict';
 
 const STORAGE_KEY = 'iblokz-ide-recent-roots';
-const MAX_RECENT = 8;
+const MAX_RECENT = 24;
+/** First page of Explorer recent roots; `...` reveals the next page. */
+const RECENT_PAGE = 8;
 
 const sanitizeEntry = entry => {
 	if (!entry || typeof entry !== 'object') return null;
@@ -19,7 +21,7 @@ const loadRecent = () => {
 		const raw = localStorage.getItem(STORAGE_KEY);
 		const list = raw ? JSON.parse(raw) : [];
 		if (!Array.isArray(list)) return [];
-		return list.map(sanitizeEntry).filter(Boolean);
+		return list.map(sanitizeEntry).filter(Boolean).slice(0, MAX_RECENT);
 	} catch (_) {
 		return [];
 	}
@@ -72,6 +74,8 @@ const pickNextRecent = (recent, current, delta = 1) => {
 
 module.exports = {
 	STORAGE_KEY,
+	MAX_RECENT,
+	RECENT_PAGE,
 	loadRecent,
 	saveRecent,
 	pushRecent,

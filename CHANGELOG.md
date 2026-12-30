@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### (none)
 
+## [1.37.0] - 2026-12-30
+
+### Added
+
+- Explorer recent list: `...` loads the next page of projects when more are stored
+
+### Changed
+
+- Recent projects: remember up to 24 folders (was 8)
+
+### Fixed
+
+- CI: macOS ImageMagick install succeeds when Homebrew’s `python@3.15` cannot link over the runner’s existing Python 3.15
+- Editor: treat `.env`, `.env.*`, and `*.env` as `env` (hash comments, plain highlighting)
+- Tabs: keep leading-dot names such as `.env` in LTR order
+- Tabs: show the full short filename (`.env`) instead of clipping it to a leading dot plus ellipsis
+
 ## [1.36.0] - 2026-12-19
 
 ### Added
@@ -706,7 +723,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/iblokz/ide/compare/v1.36.0...HEAD
+[Unreleased]: https://github.com/iblokz/ide/compare/v1.37.0...HEAD
+[1.37.0]: https://github.com/iblokz/ide/compare/v1.36.0...v1.37.0
 [1.36.0]: https://github.com/iblokz/ide/compare/v1.35.1...v1.36.0
 [1.35.1]: https://github.com/iblokz/ide/compare/v1.35.0...v1.35.1
 [1.35.0]: https://github.com/iblokz/ide/compare/v1.34.0...v1.35.0

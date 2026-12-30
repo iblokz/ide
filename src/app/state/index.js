@@ -2,7 +2,7 @@
 
 const {obj, arr} = require('iblokz-data');
 const {dispatch} = require('iblokz-state');
-const {loadRecent} = require('../util/recent');
+const {loadRecent, RECENT_PAGE} = require('../util/recent');
 const {getFs} = require('../adapters/fs');
 const {indexFilesDeep} = require('../util/file-search');
 const {findMatch, findFirstMatch} = require('../util/find-in-source');
@@ -51,6 +51,7 @@ const initial = Object.assign({
 	canOpenFolder: getFs().canOpenFolder,
 	canWrite: false,
 	recentRoots: loadRecent(),
+	recentVisible: RECENT_PAGE,
 	tabs: [],
 	activeTabId: null,
 	find: emptyFind,

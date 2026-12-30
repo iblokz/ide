@@ -12,9 +12,38 @@ const hashPath = path => {
 	return 'n' + (h >>> 0).toString(36);
 };
 
+const baseName = name => String(name || '').split(/[/\\]/).pop() || '';
+
+/**
+ * Extension token for a file name.
+ * Leading-dot names such as `.env` use the rest of the name (`env`).
+ */
 const extOf = name => {
-	const i = String(name || '').lastIndexOf('.');
-	return i > 0 ? name.slice(i + 1).toLowerCase() : false;
+	const base = baseName(name);
+	const i = base.lastIndexOf('.');
+	if (i < 0 || i === base.length - 1) return false;
+	if (i === 0) {
+		const rest = base.slice(1).toLowerCase();
+		return rest || false;
+	}
+	return base.slice(i + 1).toLowerCase();
+};
+
+/**
+ * True for dotenv files: `.env`, `.env.*`, and `*.env`.
+ */
+const isEnvFile = name => {
+	const lower = baseName(name).toLowerCase();
+	return lower === '.env' || lower.startsWith('.env.') || lower.endsWith('.env');
+};
+
+/**
+ * Editor language id for a file.
+ * Dotenv names share `env` even when the suffix is `.local` or `.example`.
+ */
+const langOf = (name, ext) => {
+	if (isEnvFile(name)) return 'env';
+	return ext || extOf(name) || 'js';
 };
 
 const patchAt = ({list = [], path = [], nodesProp = 'nodes', key, value}) => path.length > 0 ? fn.pipe(
@@ -245,7 +274,7 @@ const fileIcon = (item = {}) => {
 	const ext = item.ext || extOf(item.name);
 	if (IMAGE_EXTS.has(ext)) return 'fa-file-image-o';
 	if (CODE_EXTS.has(ext)) return 'fa-file-code-o';
-	if (TEXT_ICON_EXTS.has(ext) || (!ext && String(item.name || '').startsWith('.'))) {
+	if (isEnvFile(item.name) || TEXT_ICON_EXTS.has(ext) || (!ext && String(item.name || '').startsWith('.'))) {
 		return 'fa-file-text-o';
 	}
 	if (ext === 'pdf') return 'fa-file-pdf-o';
@@ -258,6 +287,8 @@ const fileIcon = (item = {}) => {
 module.exports = {
 	hashPath,
 	extOf,
+	isEnvFile,
+	langOf,
 	patchAt,
 	mergeAt,
 	pathDepth,

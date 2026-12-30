@@ -1,6 +1,6 @@
 'use strict';
 
-const {extOf} = require('./file-tree');
+const {langOf} = require('./file-tree');
 
 const emptyPos = {
 	start: {row: 0, col: 0},
@@ -44,7 +44,7 @@ const newTabId = file => {
  * @param {{pinned?: boolean}} [opts] — default pinned (session / permanent opens)
  */
 const createTextTab = (file, opts) => {
-	const type = (file && file.ext) || extOf(file && file.name) || 'js';
+	const type = langOf(file && file.name, file && file.ext);
 	const source = typeof file.source === 'string' ? file.source : '';
 	const pinned = !(opts && opts.pinned === false);
 	return {

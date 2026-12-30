@@ -972,6 +972,29 @@
 					opacity: 1
 					background: var(--app-bg-page)
 
+		button.recent-roots-more
+			display: block
+			width: 100%
+			height: $panel-row-height
+			line-height: $panel-row-height
+			margin: 0 0 8px
+			padding: 0 8px
+			border: 0
+			background: transparent
+			color: var(--app-text-muted)
+			cursor: pointer
+			outline: none
+			font: inherit
+			font-size: 1em
+			letter-spacing: 0.12em
+			text-align: left
+			box-sizing: border-box
+
+			&:hover,
+			&:focus
+				color: var(--app-text-strong)
+				background: color-mix(in srgb, var(--app-bg-hover) 45%, transparent)
+
 		ul.git-log-list
 			padding-bottom: 4px
 			font-size: 12.5px
