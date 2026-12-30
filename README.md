@@ -101,7 +101,7 @@ Theme and recent project roots use `localStorage`. Electron also keeps a small u
 
 ## Versioning
 
-SemVer + [Keep a Changelog](CHANGELOG.md). Release order: **bump `package.json` → commit → tag `vX.Y.Z`** (see [docs/release.md](docs/release.md)). Artifact names come from `package.json`, so the tag must sit on the bump commit. Pushing a `v*` tag builds native artifacts for the GitHub Release.
+SemVer + [Keep a Changelog](CHANGELOG.md). Release order: **bump `package.json` → commit → tag `vX.Y.Z`** (see [docs/release.md](docs/release.md)). Artifact names come from `package.json`, so the tag must sit on the bump commit. Pushing a `v*` tag builds native artifacts for the GitHub Release. macOS CI ImageMagick install: [docs/ci-macos-imagemagick.md](docs/ci-macos-imagemagick.md).
 
 ## License
 

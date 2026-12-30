@@ -56,9 +56,10 @@ install_imagemagick_macports() {
 		sudo installer -pkg "$tmp" -target /
 	fi
 
-	# Use the ports tree shipped with the pinned MacPorts pkg. selfupdate would
-	# pull current ports (e.g. jasper 4.3.0) whose Intel archives may not exist yet.
-	sudo /opt/local/bin/port -N -b install ImageMagick
+	# The .pkg installer already runs selfupdate, so the ports tree is current.
+	# No -b: use an archive when it exists, otherwise compile that port.
+	# Binary-only freeze of the ports tree: docs/ci-macos-imagemagick.md
+	sudo /opt/local/bin/port -N install ImageMagick
 }
 
 install_imagemagick_homebrew() {

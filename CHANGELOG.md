@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### (none)
 
+## [1.37.3] - 2026-12-30
+
+### Fixed
+
+- CI: Intel MacPorts ImageMagick install omits `-b`, so a missing binary archive compiles instead of failing the job
+
+### Added
+
+- Docs: future Intel MacPorts ports-tree freeze if archive gaps need a binary-only install again ([docs/ci-macos-imagemagick.md](docs/ci-macos-imagemagick.md))
+
 ## [1.37.2] - 2026-12-30
 
 ### Fixed
@@ -735,7 +745,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/iblokz/ide/compare/v1.37.2...HEAD
+[Unreleased]: https://github.com/iblokz/ide/compare/v1.37.3...HEAD
+[1.37.3]: https://github.com/iblokz/ide/compare/v1.37.2...v1.37.3
 [1.37.2]: https://github.com/iblokz/ide/compare/v1.37.1...v1.37.2
 [1.37.1]: https://github.com/iblokz/ide/compare/v1.37.0...v1.37.1
 [1.37.0]: https://github.com/iblokz/ide/compare/v1.36.0...v1.37.0
