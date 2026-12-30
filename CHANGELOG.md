@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### (none)
 
+## [1.37.2] - 2026-12-30
+
+### Fixed
+
+- CI: Intel MacPorts ImageMagick install skips `port selfupdate` and uses the pinned pkg ports tree with binary archives
+
 ## [1.37.1] - 2026-12-30
 
 ### Changed
@@ -729,7 +735,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
-[Unreleased]: https://github.com/iblokz/ide/compare/v1.37.1...HEAD
+[Unreleased]: https://github.com/iblokz/ide/compare/v1.37.2...HEAD
+[1.37.2]: https://github.com/iblokz/ide/compare/v1.37.1...v1.37.2
 [1.37.1]: https://github.com/iblokz/ide/compare/v1.37.0...v1.37.1
 [1.37.0]: https://github.com/iblokz/ide/compare/v1.36.0...v1.37.0
 [1.36.0]: https://github.com/iblokz/ide/compare/v1.35.1...v1.36.0
